@@ -1,85 +1,139 @@
-<mxfile host="app.diagrams.net">
-  <diagram name="Страница-1" id="6MniFTiLYMmQ9oycVVTY">
-    <mxGraphModel dx="1704" dy="936" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2026-11-29T12:00:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="flowchart_kp" name="Блок-схемы Вариант 6">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="eySkQPIfTRTzM-yywumq-12" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-2" value="">
-          <mxGeometry relative="1" as="geometry" />
+        
+        <!-- TITLE 1 -->
+        <mxCell id="t1" value="Схема 1: Потоковое чтение, расчёт Q(X) и контроль" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="20" width="440" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;&lt;span class=&quot;rQesXe MPyX&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10); font-size: 16px;&quot;&gt;Инициализация:&lt;/span&gt;&lt;br style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10); font-size: 16px;&quot;&gt;\(Q0 = 49.59, N = 60\)&lt;br style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10); font-size: 16px;&quot;&gt;\(LCL = 47.11, UCL = 52.07\)&lt;/span&gt;" vertex="1">
-          <mxGeometry height="87" width="174" x="350" y="130" as="geometry" />
+
+        <!-- FLOW 1 NODES -->
+        <mxCell id="f1_start" value="Начало" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="60" width="160" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-13" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-3" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_init" value="Инициализация параметров:&lt;br&gt;Q0 = 49.59, LCL = 47.1105, UCL = 52.0695" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="210" y="120" width="260" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span class=&quot;rQesXe MPyX&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;Цикл 1 (Поток)&lt;/span&gt;&lt;br style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;\(i\) &lt;span class=&quot;rQesXe MPyX&quot; aria-owns=&quot;action-menu-parent-container&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;от 0 до 59&lt;/span&gt;" vertex="1">
-          <mxGeometry height="87" width="174" x="350" y="250" as="geometry" />
+        <mxCell id="f1_open" value="Открытие файла input.txt" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="230" y="190" width="220" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-14" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-4" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_is_open" value="Файл открыт?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="250" width="160" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;&lt;span class=&quot;rQesXe MPyX&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;Расчет&lt;/span&gt; \(Q\_i\) &lt;span class=&quot;rQesXe MPyX&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;по&lt;/span&gt;&lt;br style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;&lt;span class=&quot;rQesXe MPyX&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;кусочной функции&lt;/span&gt; \(X\_i\)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="87" width="174" x="350" y="370" as="geometry" />
+        <mxCell id="f1_err_open" value="Вывод ошибки&lt;br&gt;открытия файла" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="480" y="260" width="160" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-15" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-6" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_has_line" value="Есть следующая&lt;br&gt;строка?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="345" width="160" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-16" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-5" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_check_empty" value="valid_count == 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="480" y="345" width="160" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-4" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;i &amp;lt; 27&lt;/div&gt;" vertex="1">
-          <mxGeometry height="144" width="144" x="365" y="494" as="geometry" />
+        <mxCell id="f1_err_empty" value="Вывод: Файл пуст" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="480" y="445" width="160" height="45" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-17" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="eySkQPIfTRTzM-yywumq-9">
-          <mxGeometry relative="1" x="-0.3005" as="geometry">
-            <mxPoint x="650" y="768" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="f1_to_stat" value="Переход к Схеме 2&lt;br&gt;(Статистика)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="680" y="355" width="150" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-18" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="eySkQPIfTRTzM-yywumq-8">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_valid_x" value="X — число и&lt;br&gt;0 &amp;lt;= X &amp;lt;= 100?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="440" width="160" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-5" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;div style=&quot;text-decoration-line: inherit;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-decoration-line: inherit;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-decoration-line: inherit;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-decoration-line: inherit;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;Q_i &amp;lt; LCL or Q_i &amp;gt; UCL&lt;/div&gt;" vertex="1">
-          <mxGeometry height="144" width="144" x="365" y="696" as="geometry" />
+        <mxCell id="f1_err_x" value="Вывод ошибки&lt;br&gt;записи / датчика" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="452" width="160" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;subset_sum +=Q_i&lt;/font&gt;" vertex="1">
-          <mxGeometry height="87" width="174" x="616" y="522.5" as="geometry" />
+        <mxCell id="f1_calc_q" value="Расчёт Q = calculate_q(X)&lt;br&gt;Сохранение в буфер при i &amp;lt; 27" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="540" width="240" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-21" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-10" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_ctrl" value="Оперативный контроль:&lt;br&gt;check_control(X, Q, LCL, UCL)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="610" width="240" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Вывод шага на экран" vertex="1">
-          <mxGeometry height="60" width="120" x="377" y="930" as="geometry" />
+        <mxCell id="f1_state" value="Определение состояния:&lt;br&gt;НОРМА / ПРЕДУПРЕЖДЕНИЕ / ТРЕВОГА" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="210" y="680" width="260" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-20" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="eySkQPIfTRTzM-yywumq-7">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f1_print" value="Вывод шага, X, Q и состояния" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="750" width="240" height="45" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Статус: ТРЕВОГА" vertex="1">
-          <mxGeometry height="60" width="120" x="210" y="840" as="geometry" />
+        <mxCell id="f1_end" value="Конец" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="530" width="160" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-19" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="eySkQPIfTRTzM-yywumq-7">
-          <mxGeometry relative="1" as="geometry" />
+
+        <!-- EDGES FLOW 1 -->
+        <mxCell id="e1" edge="1" parent="1" source="f1_start" target="f1_init"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="f1_init" target="f1_open"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="f1_open" target="f1_is_open"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="Нет" edge="1" parent="1" source="f1_is_open" target="f1_err_open"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="Да" edge="1" parent="1" source="f1_is_open" target="f1_has_line"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="Нет" edge="1" parent="1" source="f1_has_line" target="f1_check_empty"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="Да" edge="1" parent="1" source="f1_check_empty" target="f1_err_empty"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="Нет" edge="1" parent="1" source="f1_check_empty" target="f1_to_stat"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="Да" edge="1" parent="1" source="f1_has_line" target="f1_valid_x"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="Нет" edge="1" parent="1" source="f1_valid_x" target="f1_err_x"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="Да" edge="1" parent="1" source="f1_valid_x" target="f1_calc_q"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="f1_calc_q" target="f1_ctrl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="f1_ctrl" target="f1_state"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="f1_state" target="f1_print"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="f1_err_open" target="f1_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="f1_err_empty" target="f1_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="f1_to_stat" target="f1_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- TITLE 2 -->
+        <mxCell id="t2" value="Схема 2: Статистический анализ интервала Q[1..27]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="900" y="20" width="420" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Статус: НОРМА" vertex="1">
-          <mxGeometry height="60" width="120" x="549" y="840" as="geometry" />
+
+        <!-- FLOW 2 NODES -->
+        <mxCell id="f2_start" value="Начало статистики" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="60" width="160" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-22" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="eySkQPIfTRTzM-yywumq-11" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="f2_init" value="N_sub = min(valid_count, 27)&lt;br&gt;sum = 0, i = 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="120" width="220" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font&gt;&lt;span class=&quot;rQesXe MPyX&quot; style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;Расчет среднего:&lt;/span&gt;&lt;br style=&quot;font-family: &amp;quot;Google Sans&amp;quot;, Arial, sans-serif, &amp;quot;Noto Color Emoji&amp;quot;; margin: 0px; border-bottom: 0px rgb(10, 10, 10);&quot;&gt;\(mean = subset\_sum / 27\)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="87" width="174" x="350" y="1040" as="geometry" />
+        <mxCell id="f2_loop1" value="i &amp;lt; N_sub?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="190" width="160" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-24" edge="1" parent="1" source="eySkQPIfTRTzM-yywumq-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="437" y="1390" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="f2_sum" value="sum = sum + subset_q[i]&lt;br&gt;i = i + 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="280" width="200" height="45" as="geometry" />
         </mxCell>
-        <mxCell id="eySkQPIfTRTzM-yywumq-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Цикл 2&lt;div&gt;&amp;nbsp;Повторный расчет \(Q\_i\) для \(i &amp;lt; 27\). Если \(Q\_i &amp;gt; mean\), то \(count\_above++\)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="109.5" width="219" x="327.5" y="1200" as="geometry" />
+        <mxCell id="f2_mean" value="mean = sum / N_sub&lt;br&gt;count_above = 0, i = 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="350" width="200" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="waaUTmpiBwAj7LyTz09R-2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Вывод результатов статистики&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="91.16" width="219" x="327.5" y="1390" as="geometry" />
+        <mxCell id="f2_loop2" value="i &amp;lt; N_sub?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="420" width="160" height="70" as="geometry" />
         </mxCell>
+        <mxCell id="f2_cond" value="subset_q[i] &amp;gt; mean?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="510" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_inc" value="count_above = count_above + 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="600" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_next" value="i = i + 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="660" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_pct" value="percentage = (count_above / N_sub) * 100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="990" y="715" width="240" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_out" value="Вывод mean, count_above, percentage" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="980" y="780" width="260" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_end" value="Конец" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="845" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES FLOW 2 -->
+        <mxCell id="g1" edge="1" parent="1" source="f2_start" target="f2_init"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g2" edge="1" parent="1" source="f2_init" target="f2_loop1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g3" value="Да" edge="1" parent="1" source="f2_loop1" target="f2_sum"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g4" value="Нет" edge="1" parent="1" source="f2_loop1" target="f2_mean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g5" edge="1" parent="1" source="f2_mean" target="f2_loop2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g6" value="Да" edge="1" parent="1" source="f2_loop2" target="f2_cond"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g7" value="Да" edge="1" parent="1" source="f2_cond" target="f2_inc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g8" edge="1" parent="1" source="f2_inc" target="f2_next"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g9" value="Нет" edge="1" parent="1" source="f2_loop2" target="f2_pct"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g10" edge="1" parent="1" source="f2_pct" target="f2_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g11" edge="1" parent="1" source="f2_out" target="f2_end"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
