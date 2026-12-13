@@ -18,12 +18,12 @@
     <ClCompile Include="kp.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="funck_kp.c">
+    <ClCompile Include="reactor.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="funck.h">
+    <ClInclude Include="reactor.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
