@@ -31,12 +31,13 @@ double calculate_q(double x) {
         return 49.59;
     }
     else if (x <= 75.0) {
-        return 4.0 * log(x - 65.0 + 10.0) + 40.0;
+        return 4.0 * log(x - 55.0) + 40.0;
     }
     else {
-        return 3.0 * sqrt(x - 75.0 + 1.0) + 65.0;
+        return 3.0 * sqrt(x - 74.0) + 65.0;
     }
 }
+
 
 /**
  * @brief Определяет статус технологического процесса на текущем шаге.
