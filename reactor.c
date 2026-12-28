@@ -4,14 +4,14 @@
 #include "reactor.h"
 
 /**
- * @brief Проверяет попадание показания датчика X в диапазон [0..100]
+ * @brief РџСЂРѕРІРµСЂСЏРµС‚ РїРѕРїР°РґР°РЅРёРµ РїРѕРєР°Р·Р°РЅРёСЏ РґР°С‚С‡РёРєР° X РІ РґРёР°РїР°Р·РѕРЅ [0..100]
  */
 int is_valid_x(double x) {
     return (x >= 0.0 && x <= 100.0);
 }
 
 /**
- * @brief Вычисляет значение индикатора Q(X) по кусочной функции Варианта 6
+ * @brief Р’С‹С‡РёСЃР»СЏРµС‚ Р·РЅР°С‡РµРЅРёРµ РёРЅРґРёРєР°С‚РѕСЂР° Q(X) РїРѕ РєСѓСЃРѕС‡РЅРѕР№ С„СѓРЅРєС†РёРё Р’Р°СЂРёР°РЅС‚Р° 6
  */
 double calculate_q(double x) {
     if (!is_valid_x(x)) {
@@ -33,8 +33,8 @@ double calculate_q(double x) {
 }
 
 /**
- * @brief Считывает и валидирует очередную запись X из входного потока через fscanf
- *        Поддерживает завершение ввода по ключевому слову "exit" или EOF
+ * @brief РЎС‡РёС‚С‹РІР°РµС‚ Рё РІР°Р»РёРґРёСЂСѓРµС‚ РѕС‡РµСЂРµРґРЅСѓСЋ Р·Р°РїРёСЃСЊ X РёР· РІС…РѕРґРЅРѕРіРѕ РїРѕС‚РѕРєР° С‡РµСЂРµР· fscanf
+ *        РџРѕРґРґРµСЂР¶РёРІР°РµС‚ Р·Р°РІРµСЂС€РµРЅРёРµ РІРІРѕРґР° РїРѕ РєР»СЋС‡РµРІРѕРјСѓ СЃР»РѕРІСѓ "exit" РёР»Рё EOF
  */
 int read_next_measurement(FILE* fp, double* x, int reset_counter) {
     static int record_num = 0;
@@ -55,22 +55,22 @@ int read_next_measurement(FILE* fp, double* x, int reset_counter) {
         }
 
         if (scan_res != 1) {
-            /* Считываем ошибочное слово (токен), чтобы проверить, не команда ли это выхода */
+            /* РЎС‡РёС‚С‹РІР°РµРј РѕС€РёР±РѕС‡РЅРѕРµ СЃР»РѕРІРѕ (С‚РѕРєРµРЅ), С‡С‚РѕР±С‹ РїСЂРѕРІРµСЂРёС‚СЊ, РЅРµ РєРѕРјР°РЅРґР° Р»Рё СЌС‚Рѕ РІС‹С…РѕРґР° */
             if (fscanf(fp, "%31s", token) == EOF) {
                 return 0;
             }
 
             if (strcmp(token, "exit") == 0 || strcmp(token, "EXIT") == 0) {
-                /* Очищаем остаток строки до '\n' перед выходом, чтобы не мешать меню */
+                /* РћС‡РёС‰Р°РµРј РѕСЃС‚Р°С‚РѕРє СЃС‚СЂРѕРєРё РґРѕ '\n' РїРµСЂРµРґ РІС‹С…РѕРґРѕРј, С‡С‚РѕР±С‹ РЅРµ РјРµС€Р°С‚СЊ РјРµРЅСЋ */
                 while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
                 }
                 return 0;
             }
 
             record_num++;
-            fprintf(stderr, "[ПРЕДУПРЕЖДЕНИЕ] Некорректная запись (позиция %d): пропуск.\n", record_num);
+            fprintf(stderr, "[РџР Р•Р”РЈРџР Р•Р–Р”Р•РќРР•] РќРµРєРѕСЂСЂРµРєС‚РЅР°СЏ Р·Р°РїРёСЃСЊ (РїРѕР·РёС†РёСЏ %d): РїСЂРѕРїСѓСЃРє.\n", record_num);
 
-            /* Пропускаем остаток ошибочной строки до символа новой строки */
+            /* РџСЂРѕРїСѓСЃРєР°РµРј РѕСЃС‚Р°С‚РѕРє РѕС€РёР±РѕС‡РЅРѕР№ СЃС‚СЂРѕРєРё РґРѕ СЃРёРјРІРѕР»Р° РЅРѕРІРѕР№ СЃС‚СЂРѕРєРё */
             while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
             }
             if (ch == EOF) {
@@ -82,7 +82,7 @@ int read_next_measurement(FILE* fp, double* x, int reset_counter) {
         record_num++;
 
         if (!is_valid_x(val)) {
-            fprintf(stderr, "[СБОЙ ДАТЧИКА] Значение X = %.2f (позиция %d) вне диапазона [0..100]: пропуск.\n",
+            fprintf(stderr, "[РЎР‘РћР™ Р”РђРўР§РРљРђ] Р—РЅР°С‡РµРЅРёРµ X = %.2f (РїРѕР·РёС†РёСЏ %d) РІРЅРµ РґРёР°РїР°Р·РѕРЅР° [0..100]: РїСЂРѕРїСѓСЃРє.\n",
                 val, record_num);
             continue;
         }
@@ -95,7 +95,7 @@ int read_next_measurement(FILE* fp, double* x, int reset_counter) {
 
 
 /**
- * @brief Определяет статус технологического процесса по значениям X и Q
+ * @brief РћРїСЂРµРґРµР»СЏРµС‚ СЃС‚Р°С‚СѓСЃ С‚РµС…РЅРѕР»РѕРіРёС‡РµСЃРєРѕРіРѕ РїСЂРѕС†РµСЃСЃР° РїРѕ Р·РЅР°С‡РµРЅРёСЏРј X Рё Q
  */
 ProcessState check_control(double x, double q, double lcl, double ucl) {
     if (!is_valid_x(x) || isnan(q)) {
@@ -114,7 +114,7 @@ ProcessState check_control(double x, double q, double lcl, double ucl) {
 }
 
 /**
- * @brief Генерирует текстовый файл с имитацией показаний датчика X (разделитель — точка)
+ * @brief Р“РµРЅРµСЂРёСЂСѓРµС‚ С‚РµРєСЃС‚РѕРІС‹Р№ С„Р°Р№Р» СЃ РёРјРёС‚Р°С†РёРµР№ РїРѕРєР°Р·Р°РЅРёР№ РґР°С‚С‡РёРєР° X (СЂР°Р·РґРµР»РёС‚РµР»СЊ вЂ” С‚РѕС‡РєР°)
  */
 int generate_test_file(const char* filename, int count) {
     FILE* fp = NULL;
@@ -123,7 +123,7 @@ int generate_test_file(const char* filename, int count) {
 
     fp = fopen(filename, "w");
     if (!fp) {
-        fprintf(stderr, "[ОШИБКА] Не удалось открыть файл '%s' для записи.\n", filename);
+        fprintf(stderr, "[РћРЁРР‘РљРђ] РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» '%s' РґР»СЏ Р·Р°РїРёСЃРё.\n", filename);
         return 0;
     }
 
@@ -153,23 +153,23 @@ int generate_test_file(const char* filename, int count) {
 
 
 /**
- * @brief Форматирует и печатает строку измерения и статуса в стандартный вывод stdout
+ * @brief Р¤РѕСЂРјР°С‚РёСЂСѓРµС‚ Рё РїРµС‡Р°С‚Р°РµС‚ СЃС‚СЂРѕРєСѓ РёР·РјРµСЂРµРЅРёСЏ Рё СЃС‚Р°С‚СѓСЃР° РІ СЃС‚Р°РЅРґР°СЂС‚РЅС‹Р№ РІС‹РІРѕРґ stdout
  */
 void print_measurement_row(int step, double x, double q, ProcessState state) {
-    const char* state_str = "НЕИЗВЕСТНО";
+    const char* state_str = "РќР•РР—Р’Р•РЎРўРќРћ";
 
     switch (state) {
     case STATE_NORMAL:
-        state_str = "НОРМА";
+        state_str = "РќРћР РњРђ";
         break;
     case STATE_WARNING:
-        state_str = "ПРЕДУПРЕЖДЕНИЕ";
+        state_str = "РџР Р•Р”РЈРџР Р•Р–Р”Р•РќРР•";
         break;
     case STATE_ALARM:
-        state_str = "ТРЕВОГА (ОТКЛОНЕНИЕ)";
+        state_str = "РўР Р•Р’РћР“Рђ (РћРўРљР›РћРќР•РќРР•)";
         break;
     case STATE_SENSOR_ERROR:
-        state_str = "СБОЙ ДАТЧИКА";
+        state_str = "РЎР‘РћР™ Р”РђРўР§РРљРђ";
         break;
     }
 
@@ -177,7 +177,7 @@ void print_measurement_row(int step, double x, double q, ProcessState state) {
 }
 
 /**
- * @brief Первый потоковый проход: вычисление Q, онлайн-контроль, вывод и накопление суммы Q[1..K]
+ * @brief РџРµСЂРІС‹Р№ РїРѕС‚РѕРєРѕРІС‹Р№ РїСЂРѕС…РѕРґ: РІС‹С‡РёСЃР»РµРЅРёРµ Q, РѕРЅР»Р°Р№РЅ-РєРѕРЅС‚СЂРѕР»СЊ, РІС‹РІРѕРґ Рё РЅР°РєРѕРїР»РµРЅРёРµ СЃСѓРјРјС‹ Q[1..K]
  */
 StreamResult process_measurements(FILE* fp, double lcl, double ucl, int subset_limit) {
     StreamResult res = { 0, 0.0, 0 };
@@ -186,8 +186,8 @@ StreamResult process_measurements(FILE* fp, double lcl, double ucl, int subset_l
     int is_first = 1;
     ProcessState state = STATE_NORMAL;
 
-    printf("\n[СОСТОЯНИЕ: ПОТОКОВАЯ ОБРАБОТКА]\n");
-    printf("%-5s | %-10s | %-10s | %-22s\n", "Шаг", "X (%)", "Q(X)", "Статус процесса");
+    printf("\n[РЎРћРЎРўРћРЇРќРР•: РџРћРўРћРљРћР’РђРЇ РћР‘Р РђР‘РћРўРљРђ]\n");
+    printf("%-5s | %-10s | %-10s | %-22s\n", "РЁР°Рі", "X (%)", "Q(X)", "РЎС‚Р°С‚СѓСЃ РїСЂРѕС†РµСЃСЃР°");
     printf("-----------------------------------------------------------------\n");
 
     while (read_next_measurement(fp, &x, is_first)) {
@@ -208,7 +208,7 @@ StreamResult process_measurements(FILE* fp, double lcl, double ucl, int subset_l
 }
 
 /**
- * @brief Второй потоковый проход без массива для подсчета элементов Q[1..K] выше среднего
+ * @brief Р’С‚РѕСЂРѕР№ РїРѕС‚РѕРєРѕРІС‹Р№ РїСЂРѕС…РѕРґ Р±РµР· РјР°СЃСЃРёРІР° РґР»СЏ РїРѕРґСЃС‡РµС‚Р° СЌР»РµРјРµРЅС‚РѕРІ Q[1..K] РІС‹С€Рµ СЃСЂРµРґРЅРµРіРѕ
  */
 int compute_statistics(FILE* fp, int actual_subset, double mean) {
     double x = 0.0;
@@ -234,31 +234,31 @@ int compute_statistics(FILE* fp, int actual_subset, double mean) {
 }
 
 /**
- * @brief Выводит результаты статистического анализа в stdout
+ * @brief Р’С‹РІРѕРґРёС‚ СЂРµР·СѓР»СЊС‚Р°С‚С‹ СЃС‚Р°С‚РёСЃС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р° РІ stdout
  */
 void print_statistics(int valid_count, int actual_subset, double mean, int count_above) {
     double percentage = 0.0;
 
-    printf("\n[СОСТОЯНИЕ: КОНЕЦ ПОТОКА (ОСТАНОВ)]\n");
-    printf("Обработано корректных измерений: %d\n", valid_count);
-    printf("\n================ РЕЗУЛЬТАТЫ СТАТИСТИКИ ================\n");
-    printf("Интервал анализа: Q[1 .. %d]\n", actual_subset);
-    printf("1. Среднее арифметическое Q: %.4f\n", mean);
+    printf("\n[РЎРћРЎРўРћРЇРќРР•: РљРћРќР•Р¦ РџРћРўРћРљРђ (РћРЎРўРђРќРћР’)]\n");
+    printf("РћР±СЂР°Р±РѕС‚Р°РЅРѕ РєРѕСЂСЂРµРєС‚РЅС‹С… РёР·РјРµСЂРµРЅРёР№: %d\n", valid_count);
+    printf("\n================ Р Р•Р—РЈР›Р¬РўРђРўР« РЎРўРђРўРРЎРўРРљР ================\n");
+    printf("РРЅС‚РµСЂРІР°Р» Р°РЅР°Р»РёР·Р°: Q[1 .. %d]\n", actual_subset);
+    printf("1. РЎСЂРµРґРЅРµРµ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРµ Q: %.4f\n", mean);
 
     if (count_above >= 0 && actual_subset > 0) {
         percentage = ((double)count_above / actual_subset) * 100.0;
-        printf("2. Количество значений строго ВЫШЕ среднего: %d\n", count_above);
-        printf("3. Доля значений выше среднего: %.2f %%\n", percentage);
+        printf("2. РљРѕР»РёС‡РµСЃС‚РІРѕ Р·РЅР°С‡РµРЅРёР№ СЃС‚СЂРѕРіРѕ Р’Р«РЁР• СЃСЂРµРґРЅРµРіРѕ: %d\n", count_above);
+        printf("3. Р”РѕР»СЏ Р·РЅР°С‡РµРЅРёР№ РІС‹С€Рµ СЃСЂРµРґРЅРµРіРѕ: %.2f %%\n", percentage);
     }
     else {
-        printf("2. Подсчет значений выше среднего недоступен для прямого потока stdin (невозможен повторный проход без буферизации).\n");
+        printf("2. РџРѕРґСЃС‡РµС‚ Р·РЅР°С‡РµРЅРёР№ РІС‹С€Рµ СЃСЂРµРґРЅРµРіРѕ РЅРµРґРѕСЃС‚СѓРїРµРЅ РґР»СЏ РїСЂСЏРјРѕРіРѕ РїРѕС‚РѕРєР° stdin (РЅРµРІРѕР·РјРѕР¶РµРЅ РїРѕРІС‚РѕСЂРЅС‹Р№ РїСЂРѕС…РѕРґ Р±РµР· Р±СѓС„РµСЂРёР·Р°С†РёРё).\n");
     }
 
     printf("========================================================\n");
 }
 
 /**
- * @brief Координирует работу с потоком (файл или stdin) без промежуточных буферов
+ * @brief РљРѕРѕСЂРґРёРЅРёСЂСѓРµС‚ СЂР°Р±РѕС‚Сѓ СЃ РїРѕС‚РѕРєРѕРј (С„Р°Р№Р» РёР»Рё stdin) Р±РµР· РїСЂРѕРјРµР¶СѓС‚РѕС‡РЅС‹С… Р±СѓС„РµСЂРѕРІ
  */
 void run_stream_processing(const char* filename, double lcl, double ucl, int subset_limit) {
     FILE* fp = NULL;
@@ -269,12 +269,12 @@ void run_stream_processing(const char* filename, double lcl, double ucl, int sub
 
     if (is_stdin) {
         fp = stdin;
-        fprintf(stderr, "[ИНФО] Прямое чтение из stdin. Введите показания X (введите 'exit' для завершения):\n");
+        fprintf(stderr, "[РРќР¤Рћ] РџСЂСЏРјРѕРµ С‡С‚РµРЅРёРµ РёР· stdin. Р’РІРµРґРёС‚Рµ РїРѕРєР°Р·Р°РЅРёСЏ X (РІРІРµРґРёС‚Рµ 'exit' РґР»СЏ Р·Р°РІРµСЂС€РµРЅРёСЏ):\n");
     }
     else {
         fp = fopen(filename, "r");
         if (!fp) {
-            fprintf(stderr, "[ОШИБКА] Не удалось открыть входной файл '%s'.\n", filename);
+            fprintf(stderr, "[РћРЁРР‘РљРђ] РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ РІС…РѕРґРЅРѕР№ С„Р°Р№Р» '%s'.\n", filename);
             return;
         }
     }
@@ -282,7 +282,7 @@ void run_stream_processing(const char* filename, double lcl, double ucl, int sub
     res = process_measurements(fp, lcl, ucl, subset_limit);
 
     if (res.valid_count == 0) {
-        fprintf(stderr, "[ОШИБКА] Источник данных пуст или не содержит корректных измерений.\n");
+        fprintf(stderr, "[РћРЁРР‘РљРђ] РСЃС‚РѕС‡РЅРёРє РґР°РЅРЅС‹С… РїСѓСЃС‚ РёР»Рё РЅРµ СЃРѕРґРµСЂР¶РёС‚ РєРѕСЂСЂРµРєС‚РЅС‹С… РёР·РјРµСЂРµРЅРёР№.\n");
         if (!is_stdin) {
             fclose(fp);
         }
@@ -294,7 +294,7 @@ void run_stream_processing(const char* filename, double lcl, double ucl, int sub
 
     mean = res.subset_sum / res.actual_subset;
 
-    /* Второй проход без массива возможен только для файла (rewind для stdin не определен стандартом C) */
+    /* Р’С‚РѕСЂРѕР№ РїСЂРѕС…РѕРґ Р±РµР· РјР°СЃСЃРёРІР° РІРѕР·РјРѕР¶РµРЅ С‚РѕР»СЊРєРѕ РґР»СЏ С„Р°Р№Р»Р° (rewind РґР»СЏ stdin РЅРµ РѕРїСЂРµРґРµР»РµРЅ СЃС‚Р°РЅРґР°СЂС‚РѕРј C) */
     if (!is_stdin) {
         rewind(fp);
         count_above = compute_statistics(fp, res.actual_subset, mean);
